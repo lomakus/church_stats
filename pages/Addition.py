@@ -73,11 +73,15 @@ def add_attendance_form():
         submitted = st.form_submit_button("💾 Сохранить запись")
 
         if submitted:
-            save_to_gsheet(date, hall_people, children, comment)
-            st.success("✅ Запись успешно добавлена!")
-            st.balloons()
-            st.cache_data.clear()
-            st.rerun()
+            # Проверка: если и взрослые, и дети равны 0
+            if hall_people == 0 and children == 0:
+                st.warning("⚠️ Запись не сохранена! Хотя бы один человек должен присутствовать (взрослые или дети).")
+            else:
+                save_to_gsheet(date, hall_people, children, comment)
+                st.success("✅ Запись успешно добавлена!")
+                st.balloons()
+                st.cache_data.clear()
+                st.rerun()
 
 
 def save_to_gsheet(date, hall_people, children, comment):
